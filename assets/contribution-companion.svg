@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="128" viewBox="0 0 900 128" role="img" aria-labelledby="title">
+  <title id="title">A pixel cat pads past lavender stars beneath a crescent moon</title>
+  <defs>
+    <linearGradient id="sky"><stop stop-color="#211A30"/><stop offset="1" stop-color="#473252"/></linearGradient>
+    <clipPath id="frame"><rect x="1" y="1" width="898" height="126" rx="15"/></clipPath>
+  </defs>
+  <style>
+    .trail{opacity:0}
+    @media (prefers-reduced-motion:no-preference){
+      .cat{animation:wander 12s ease-in-out infinite}
+      .paw{animation:step .55s steps(2,end) infinite}
+      .tail{transform-origin:89px 30px;animation:flick 1.4s ease-in-out infinite}
+      .star{animation:twinkle 5s ease-in-out infinite}
+      .trail{animation:trace 12s ease-in-out infinite}
+    }
+    @keyframes wander{0%,100%{transform:translateX(0)}45%,60%{transform:translateX(-67px)}}
+    @keyframes step{50%{transform:translateY(-3px)}}
+    @keyframes flick{50%{transform:rotate(-12deg)}}
+    @keyframes twinkle{50%{opacity:.32}}
+    @keyframes trace{0%,15%,78%,100%{opacity:0}42%,60%{opacity:.65}}
+  </style>
+  <g clip-path="url(#frame)">
+    <rect x="1" y="1" width="898" height="126" rx="15" fill="url(#sky)"/>
+    <path d="M0 106h41v-5h38v5h61v7h65v-6h85v-8h70v8h106v-5h75v6h86v-8h88v8h93v-9h92v29H0z" fill="#74567E" opacity=".65"/>
+    <path d="M59 29h14v5H62v8h-5v14h6v6h15v-5h8v11h-7v7H53v-7h-8v-9h-6V43h7v-8h13z" fill="#F8DC9E"/>
+    <g fill="#DCCAF4">
+      <path d="M113 39h3v8h8v3h-8v8h-3v-8h-8v-3h8z"/>
+      <path class="star" d="M201 21h3v7h7v3h-7v7h-3v-7h-7v-3h7z"/>
+      <path d="M299 57h3v6h6v3h-6v6h-3v-6h-6v-3h6z"/>
+      <path class="star" style="animation-delay:-2s" d="M440 32h4v8h8v4h-8v8h-4v-8h-8v-4h8z"/>
+      <path d="M576 44h3v6h6v3h-6v6h-3v-6h-6v-3h6z"/>
+      <path class="star" style="animation-delay:-1s" d="M824 25h4v8h8v4h-8v8h-4v-8h-8v-4h8z"/>
+    </g>
+    <path d="M161 69h4v4h-4zm109-39h4v4h-4zm80 25h4v4h-4zm151 23h4v4h-4zm146-47h4v4h-4zm116 12h4v4h-4zm102 26h4v4h-4z" fill="#E8B4CB"/>
+    <g class="trail" fill="#E8B4CB">
+      <path d="M786 101h4v4h-4zm-15 5h3v3h-3zm-16-7h3v3h-3z"/>
+    </g>
+    <g transform="translate(694 52)">
+      <g class="cat">
+        <path class="tail" d="M83 29h16v-8h7v-9h8v15h-8v9H88z" fill="#CC968C"/>
+        <path d="M0 19h7V1h7l10 11h13l8-11h7v16h8v4h26v7h9v18H60v5H17v-5H7v-8H0z" fill="#4D3658"/>
+        <path d="M6 22h7V8l10 10h15l8-9v14h10v4h28v6h6v7H58v5H18v-5H11v-7H6z" fill="#E1AA92"/>
+        <path d="M13 14l7 6h-7zm30 0v7h-6z" fill="#F5BCD4"/>
+        <path d="M14 29h4v5h-4zm18 0h4v5h-4zm-10 6h6v3h-6zm45-5h5v10h-5zm12 4h5v6h-5z" fill="#744D66"/>
+        <path d="M9 35h5v3H9zm29 0h5v3h-5z" fill="#F6BDD1"/>
+        <path class="paw" d="M17 42h13v7H17zm43 0h13v7H60z" fill="#EFC2A8"/>
+      </g>
+    </g>
+  </g>
+  <rect x="1" y="1" width="898" height="126" rx="15" fill="none" stroke="#745F80"/>
+</svg>

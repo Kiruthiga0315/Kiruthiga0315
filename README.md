@@ -26,7 +26,9 @@ I’m a B.Tech Artificial Intelligence &amp; Data Science student at Easwari Eng
 
 ## GitHub contributions
 
-<img src="assets/contributions.svg" alt="GitHub contribution calendar with lavender activity cells. Brighter squares indicate more activity." width="900">
+<img src="assets/contribution-companion.svg" alt="A pixel cat wanders under a lavender night sky" width="900">
+
+<img src="https://ghchart.rshah.org/b39ad9/Kiruthiga0315" alt="Kiruthiga’s live GitHub contribution calendar for the past year" width="900">
 
 ## Connect
 

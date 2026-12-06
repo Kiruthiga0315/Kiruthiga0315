@@ -24,13 +24,9 @@ I’m a B.Tech Artificial Intelligence &amp; Data Science student at Easwari Eng
 - **NPTEL** · The Joy of Computing Using Python (Gold)
 - **GUVI (HCL)** · Full Stack Development
 
-## 2026 GitHub contributions
+## GitHub contributions
 
-<img src="assets/contributions-2026.svg" alt="Lavender activity calendar for January 1 to December 6, 2026, with 22 active days and the most active days in October." width="900">
-
-**22 active days** visible on my public GitHub calendar as of December 6, 2026. Brighter squares indicate more activity.
-
-[View the live contribution calendar](https://github.com/Kiruthiga0315#js-contribution-activity-description).
+<img src="assets/contributions.svg" alt="GitHub contribution calendar with lavender activity cells. Brighter squares indicate more activity." width="900">
 
 ## Connect
 

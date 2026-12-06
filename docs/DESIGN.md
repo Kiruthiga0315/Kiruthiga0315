@@ -6,4 +6,6 @@ Native Markdown makes the professional summary, technical skills and training re
 
 ## Contribution calendar
 
-The SVG uses the daily contribution levels shown on the signed-out GitHub profile through December 6, 2026. Active squares twinkle and a small comet crosses the grid. The contribution levels remain visible with reduced motion enabled. The SVG is stored locally and its data refreshes when the file is regenerated.
+The lavender graph is served by [GitHub Chart API](https://github.com/2016rshah/githubchart-api) using the account’s publicly visible GitHub activity over a rolling year. The provider and GitHub’s image cache control when new activity becomes visible. No manual contribution updates are required.
+
+The local companion illustration uses a walking pixel cat, moving tail, paw prints, and twinkling stars. It remains still when reduced motion is enabled.

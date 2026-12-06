@@ -30,10 +30,7 @@ Edge AI is a specialization. I use INT8 quantization and TensorFlow Lite to opti
 
 <img src="assets/contribution-companion.svg" alt="A pixel cat wanders under a lavender night sky" width="900">
 
-<picture>
-  <source media="(prefers-reduced-motion: no-preference)" srcset="https://www.gitskins.com/api/section/heatmap?username=Kiruthiga0315&amp;theme=github-dark&amp;style=aura">
-  <img src="https://ghchart.rshah.org/b39ad9/Kiruthiga0315" alt="Kiruthiga’s public GitHub contribution activity over the past year" width="900">
-</picture>
+<img src="https://raw.githubusercontent.com/Kiruthiga0315/Kiruthiga0315/generated-contribution-art/moonlit-contributions.svg" alt="Moonlit calendar of public GitHub contributions over the past year. Brighter squares indicate more activity." width="900">
 
 ## Connect
 

@@ -4,6 +4,6 @@ The light and dark hero illustrations share a moonlit pixel-art scene. GitHub’
 
 Native Markdown makes the professional summary, technical skills and training readable at narrow widths. The résumé supplies education, skills, training and certifications. Public project documentation supports additional programming and application tools.
 
-## Contribution snapshot
+## Contribution calendar
 
-The lavender SVG uses the daily activity levels shown to signed-out visitors on the public GitHub profile. It covers January 1 through December 6, 2026. The 22 active days are cells with an activity level above zero. The snapshot is static and the README links to GitHub’s live calendar for current activity.
+The SVG uses the daily contribution levels shown on the signed-out GitHub profile through December 6, 2026. Active squares twinkle and a small comet crosses the grid. The contribution levels remain visible with reduced motion enabled. The SVG is stored locally and its data refreshes when the file is regenerated.

@@ -34,6 +34,6 @@ Edge AI is a specialization. I use INT8 quantization and TensorFlow Lite to opti
 
 ## Connect
 
-I’m open to collaborating on machine learning, computer vision, explainable AI, and edge deployment. Find me on [GitHub as @Kiruthiga0315](https://github.com/Kiruthiga0315).
+I’m open to collaborating on machine learning, computer vision, explainable AI, and edge deployment. Find me on [GitHub as @Kiruthiga0315](https://github.com/Kiruthiga0315) or [LinkedIn](https://www.linkedin.com/in/kiruthiga-b-6447aa311/).
 
 <img src="assets/footer.svg" alt="A sleeping pixel cat under lavender stars" width="600">

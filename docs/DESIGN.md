@@ -6,6 +6,6 @@ Native Markdown makes the professional summary, technical skills and training re
 
 ## Contribution calendar
 
-The lavender graph is served by [GitHub Chart API](https://github.com/2016rshah/githubchart-api) using the account’s publicly visible GitHub activity over a rolling year. The provider and GitHub’s image cache control when new activity becomes visible. No manual contribution updates are required.
+[GitSkins’ animated heatmap](https://www.gitskins.com/cards) renders the account’s public GitHub activity over a rolling year. The contribution cells fade and settle in a staggered scan. The README uses the live [GitHub Chart API](https://github.com/2016rshah/githubchart-api) image for reduced motion and browsers that fall back to the picture element’s image. Both services fetch public activity, and GitHub image caching can delay new entries.
 
-The local companion illustration uses a walking pixel cat, moving tail, paw prints, and twinkling stars. It remains still when reduced motion is enabled.
+The original pixel-cat companion remains above the heatmap. Its paw prints, tail, and stars stay still when reduced motion is enabled.

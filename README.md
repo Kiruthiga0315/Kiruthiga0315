@@ -28,7 +28,10 @@ I’m a B.Tech Artificial Intelligence &amp; Data Science student at Easwari Eng
 
 <img src="assets/contribution-companion.svg" alt="A pixel cat wanders under a lavender night sky" width="900">
 
-<img src="https://ghchart.rshah.org/b39ad9/Kiruthiga0315" alt="Kiruthiga’s live GitHub contribution calendar for the past year" width="900">
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="https://www.gitskins.com/api/section/heatmap?username=Kiruthiga0315&amp;theme=github-dark&amp;style=aura">
+  <img src="https://ghchart.rshah.org/b39ad9/Kiruthiga0315" alt="Kiruthiga’s public GitHub contribution activity over the past year" width="900">
+</picture>
 
 ## Connect
 

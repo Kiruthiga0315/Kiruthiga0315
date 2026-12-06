@@ -1,0 +1,42 @@
+name: Refresh moonlit contribution calendar
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: moonlit-contribution-calendar
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.repository == 'Kiruthiga0315/Kiruthiga0315' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Render and validate GitHub activity
+        run: python3 scripts/contribution_calendar.py "${RUNNER_TEMP}/moonlit-contributions.svg"
+      - name: Update the generated image branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          destination="repos/Kiruthiga0315/Kiruthiga0315/contents/moonlit-contributions.svg"
+          branch="generated-contribution-art"
+          image="${RUNNER_TEMP}/moonlit-contributions.svg"
+          previous_sha="$(gh api "${destination}?ref=${branch}" --jq '.sha')"
+          if [ "$(git hash-object "$image")" = "$previous_sha" ]; then exit 0; fi
+          base64 -w0 "$image" > "${RUNNER_TEMP}/moonlit-contributions.base64"
+          gh api --method PUT "$destination" \
+            -f branch="$branch" -f sha="$previous_sha" \
+            -f message="Refresh moonlit contribution calendar" \
+            -F content=@"${RUNNER_TEMP}/moonlit-contributions.base64" --silent

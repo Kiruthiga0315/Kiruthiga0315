@@ -6,6 +6,6 @@ Native Markdown makes the professional summary, technical skills and training re
 
 ## Contribution calendar
 
-[GitSkins’ animated heatmap](https://www.gitskins.com/cards) renders the account’s public GitHub activity over a rolling year. The contribution cells fade and settle in a staggered scan. The README uses the live [GitHub Chart API](https://github.com/2016rshah/githubchart-api) image for reduced motion and browsers that fall back to the picture element’s image. Both services fetch public activity, and GitHub image caching can delay new entries.
+The moonlit calendar reads the signed-out GitHub contribution calendar directly. The renderer checks that the rolling year has a cell for every date and that the daily tooltip counts sum to the displayed total. The chart shows public activity. Signed-in views can include additional activity.
 
-The original pixel-cat companion remains above the heatmap. Its paw prints, tail, and stars stay still when reduced motion is enabled.
+Active cells shimmer, a comet crosses the grid, and tiny paw prints appear below it. The chart stays still with reduced motion enabled. The refresh workflow runs every three hours from the default branch and publishes only the generated SVG to `generated-contribution-art`. A failed validation keeps the last verified chart in place. The workflow can also be started from Actions.

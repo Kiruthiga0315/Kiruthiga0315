@@ -5,6 +5,7 @@ from calendar import month_abbr
 from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from time import sleep
 from urllib.request import Request, urlopen
 
 SOURCE = "https://github.com/users/Kiruthiga0315/contributions"
@@ -52,8 +53,9 @@ def parse_calendar(html, today):
     page.feed(html)
     summary = re.fullmatch(r"\s*([\d,]+)\s+contributions?\s+in the last year\s*", page.heading)
     days = sorted(page.cells)
-    if not summary or len(days) not in (365, 366):
-        raise ValueError("GitHub did not return a full rolling-year calendar")
+    # GitHub can include an extra boundary day in the rolling calendar.
+    if not summary or not 365 <= len(days) <= 367:
+        raise ValueError(f"Invalid rolling-year calendar: {len(days)} dates, summary matched: {bool(summary)}")
     if (days[-1] - days[0]).days != len(days) - 1 or abs((today - days[-1]).days) > 1:
         raise ValueError("Calendar is stale or has missing dates")
     activity = {}
@@ -144,8 +146,17 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     request = Request(SOURCE, headers={"Accept": "text/html", "User-Agent": "Kiruthiga0315-profile-calendar"})
-    with urlopen(request, timeout=35) as response:
-        activity, total = parse_calendar(response.read().decode("utf-8"), datetime.now(timezone.utc).date())
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=35) as response:
+                activity, total = parse_calendar(response.read().decode("utf-8"), datetime.now(timezone.utc).date())
+        except (OSError, ValueError) as error:
+            if attempt == 2:
+                raise
+            print(f"Calendar fetch or validation failed (attempt {attempt + 1}): {error}", flush=True)
+            sleep(5 * (attempt + 1))
+        else:
+            break
     args.output.write_text(render(activity, total), encoding="utf-8")
 
 

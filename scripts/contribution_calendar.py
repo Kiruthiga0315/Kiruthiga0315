@@ -4,6 +4,7 @@ import re
 from calendar import month_abbr
 from datetime import date, datetime, timezone
 from html.parser import HTMLParser
+from http.client import IncompleteRead
 from pathlib import Path
 from time import sleep
 from urllib.request import Request, urlopen
@@ -150,7 +151,7 @@ def main():
         try:
             with urlopen(request, timeout=35) as response:
                 activity, total = parse_calendar(response.read().decode("utf-8"), datetime.now(timezone.utc).date())
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, IncompleteRead) as error:
             if attempt == 2:
                 raise
             print(f"Calendar fetch or validation failed (attempt {attempt + 1}): {error}", flush=True)

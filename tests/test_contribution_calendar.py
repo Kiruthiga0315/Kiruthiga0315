@@ -14,14 +14,14 @@ FIRST = date(2025, 12, 7)
 LAST = date(2026, 12, 8)
 
 
-def calendar_html(missing=None):
+def calendar_html(missing=None, first=FIRST, last=LAST):
     parts = ['<h2 id="js-contribution-activity-description">1 contribution in the last year</h2>']
-    for offset in range((LAST - FIRST).days + 1):
-        day = FIRST + timedelta(days=offset)
+    for offset in range((last - first).days + 1):
+        day = first + timedelta(days=offset)
         if day == missing:
             continue
         key = f"contribution-day-component-{offset}"
-        level = int(day == LAST)
+        level = int(day == last)
         detail = "1 contribution" if level else "No contributions"
         parts.append(
             f'<td class="ContributionCalendar-day" data-date="{day}" '
@@ -39,6 +39,27 @@ class ContributionCalendarTests(TestCase):
         titles = svg.findall(".//{http://www.w3.org/2000/svg}rect/{http://www.w3.org/2000/svg}title")
         self.assertEqual(len(titles), 367)
         self.assertEqual(titles[-1].text, "2026-12-08 · 1 contribution")
+
+    def test_full_week_of_sunday_aligned_ranges(self):
+        for first, lookback in ((FIRST, 365), (date(2023, 3, 5), 366)):
+            for padding in range(7):
+                last = first + timedelta(days=lookback + padding)
+                with self.subTest(first=first, last=last):
+                    activity, total = calendar.parse_calendar(calendar_html(first=first, last=last), last)
+                    self.assertEqual(len(activity), lookback + padding + 1)
+                    svg = ElementTree.fromstring(calendar.render(activity, total))
+                    cell = svg.findall(".//{http://www.w3.org/2000/svg}rect[@class='level-1']")[0]
+                    self.assertLessEqual(int(cell.attrib["x"]) + 11, 876)
+
+    def test_short_stale_and_overlong_ranges_are_rejected(self):
+        for first, today in (
+            (LAST - timedelta(days=363), LAST),
+            (FIRST, LAST + timedelta(days=2)),
+            (FIRST - timedelta(days=7), LAST),
+        ):
+            with self.subTest(first=first, today=today):
+                with self.assertRaisesRegex(ValueError, "Unexpected rolling-year calendar range"):
+                    calendar.parse_calendar(calendar_html(first=first), today)
 
     def test_missing_interior_date_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "missing dates"):

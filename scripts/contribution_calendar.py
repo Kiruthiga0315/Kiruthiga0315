@@ -2,7 +2,7 @@
 import argparse
 import re
 from calendar import month_abbr
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from http.client import IncompleteRead
 from pathlib import Path
@@ -54,11 +54,17 @@ def parse_calendar(html, today):
     page.feed(html)
     summary = re.fullmatch(r"\s*([\d,]+)\s+contributions?\s+in the last year\s*", page.heading)
     days = sorted(page.cells)
-    # GitHub can include an extra boundary day in the rolling calendar.
-    if not summary or not 365 <= len(days) <= 367:
-        raise ValueError(f"Invalid rolling-year calendar: {len(days)} dates, summary matched: {bool(summary)}")
-    if (days[-1] - days[0]).days != len(days) - 1 or abs((today - days[-1]).days) > 1:
-        raise ValueError("Calendar is stale or has missing dates")
+    if not summary or not days:
+        raise ValueError(f"GitHub calendar is missing its summary or day cells ({len(days)} dates)")
+    first, last = days[0], days[-1]
+    # A rolling year can start on the Sunday of its first week.
+    earliest = last - timedelta(days=366)
+    earliest -= timedelta(days=(earliest.weekday() + 1) % 7)
+    latest = last - timedelta(days=364)
+    if not earliest <= first <= latest or abs((today - last).days) > 1:
+        raise ValueError(f"Unexpected rolling-year calendar range: {first} through {last}")
+    if (last - first).days != len(days) - 1:
+        raise ValueError("GitHub calendar has missing dates")
     activity = {}
     for day in days:
         level, key = page.cells[day]
@@ -79,6 +85,8 @@ def parse_calendar(html, today):
 def render(activity, total):
     first, last = min(activity), max(activity)
     start_row = (first.weekday() + 1) % 7
+    last_week = ((last - first).days + start_row) // 7
+    week_spacing = 15 if last_week <= 52 else 14
     colors = "\n".join(f".level-{i}{{fill:{color}}}" for i, color in enumerate(PALETTE))
     parts = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="245" viewBox="0 0 900 245" role="img" aria-labelledby="title description">
 <title id="title">Moonlit contribution calendar</title>
@@ -119,7 +127,7 @@ def render(activity, total):
 </g>''']
     for day, (level, count) in sorted(activity.items()):
         week, weekday = divmod((day - first).days + start_row, 7)
-        x, y = 73 + 15 * week, 99 + 14 * weekday
+        x, y = 73 + week_spacing * week, 99 + 14 * weekday
         if day.day == 1 or (day == first and first.day <= 12):
             parts.append(f'<text x="{x}" y="91" fill="#DCC9EC" font-family="system-ui,sans-serif" font-size="12">{month_abbr[day.month]}</text>')
         parts.append(f'<rect class="level-{level}" x="{x}" y="{y}" width="11" height="11" rx="2"><title>{day.isoformat()} · {count} {"contribution" if count == 1 else "contributions"}</title></rect>')

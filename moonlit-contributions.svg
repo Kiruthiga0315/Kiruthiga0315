@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="245" viewBox="0 0 900 245" role="img" aria-labelledby="title description">
 <title id="title">Moonlit contribution calendar</title>
-<desc id="description">217 public GitHub contributions in the last year through December 10, 2026.</desc>
+<desc id="description">223 public GitHub contributions in the last year through December 11, 2026.</desc>
 <defs>
   <linearGradient id="night"><stop stop-color="#211A31"/><stop offset="1" stop-color="#3E2C50"/></linearGradient>
   <linearGradient id="comet"><stop stop-color="#F6BADA" stop-opacity="0"/><stop offset="1" stop-color="#F6BADA"/></linearGradient>
@@ -34,7 +34,7 @@
 <g font-family="system-ui,sans-serif">
   <text x="88" y="41" font-size="26" font-weight="650" fill="#FFF5F9">Moonlit contribution calendar</text>
   <text x="90" y="61" font-size="14" fill="#E5CEE9">Public activity over the past year</text>
-  <text x="864" y="48" text-anchor="end" font-size="24" font-weight="650" fill="#F9C2DE">217 contributions</text>
+  <text x="864" y="48" text-anchor="end" font-size="24" font-weight="650" fill="#F9C2DE">223 contributions</text>
   <g font-size="12" fill="#DCC9EC">
     <text x="34" y="124">Mon</text><text x="34" y="152">Wed</text><text x="34" y="180">Fri</text>
   </g>
@@ -446,8 +446,10 @@
 <rect class="active" style="--phase:-1.52s" opacity="0" x="852" y="126" width="13" height="13" rx="3" fill="none" stroke="#FFE0EB"/>
 <rect class="level-1" x="853" y="141" width="11" height="11" rx="2"><title>2026-12-09 · 2 contributions</title></rect>
 <rect class="active" style="--phase:-1.90s" opacity="0" x="852" y="140" width="13" height="13" rx="3" fill="none" stroke="#FFE0EB"/>
-<rect class="level-4" x="853" y="155" width="11" height="11" rx="2"><title>2026-12-10 · 36 contributions</title></rect>
+<rect class="level-4" x="853" y="155" width="11" height="11" rx="2"><title>2026-12-10 · 39 contributions</title></rect>
 <rect class="active" style="--phase:-2.28s" opacity="0" x="852" y="154" width="13" height="13" rx="3" fill="none" stroke="#FFE0EB"/>
+<rect class="level-1" x="853" y="169" width="11" height="11" rx="2"><title>2026-12-11 · 3 contributions</title></rect>
+<rect class="active" style="--phase:-2.66s" opacity="0" x="852" y="168" width="13" height="13" rx="3" fill="none" stroke="#FFE0EB"/>
 <g clip-path="url(#window)"><g class="comet">
   <path d="M-49 145h63v2h-63z" fill="url(#comet)"/><path d="M14 140h2v5h5v2h-5v5h-2v-5H9v-2h5z" fill="#FFF4DF"/>
 </g></g>

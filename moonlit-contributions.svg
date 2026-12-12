@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="245" viewBox="0 0 900 245" role="img" aria-labelledby="title description">
 <title id="title">Moonlit contribution calendar</title>
-<desc id="description">223 public GitHub contributions in the last year through December 11, 2026.</desc>
+<desc id="description">223 public GitHub contributions in the last year through December 12, 2026.</desc>
 <defs>
   <linearGradient id="night"><stop stop-color="#211A31"/><stop offset="1" stop-color="#3E2C50"/></linearGradient>
   <linearGradient id="comet"><stop stop-color="#F6BADA" stop-opacity="0"/><stop offset="1" stop-color="#F6BADA"/></linearGradient>
@@ -450,6 +450,7 @@
 <rect class="active" style="--phase:-2.28s" opacity="0" x="852" y="154" width="13" height="13" rx="3" fill="none" stroke="#FFE0EB"/>
 <rect class="level-1" x="853" y="169" width="11" height="11" rx="2"><title>2026-12-11 · 3 contributions</title></rect>
 <rect class="active" style="--phase:-2.66s" opacity="0" x="852" y="168" width="13" height="13" rx="3" fill="none" stroke="#FFE0EB"/>
+<rect class="level-0" x="853" y="183" width="11" height="11" rx="2"><title>2026-12-12 · 0 contributions</title></rect>
 <g clip-path="url(#window)"><g class="comet">
   <path d="M-49 145h63v2h-63z" fill="url(#comet)"/><path d="M14 140h2v5h5v2h-5v5h-2v-5H9v-2h5z" fill="#FFF4DF"/>
 </g></g>
